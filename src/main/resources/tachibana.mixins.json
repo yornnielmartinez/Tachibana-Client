@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tachibana.client.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.tachibana.refmap.json",
+  "mixins": [],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
