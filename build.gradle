@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.tachibana.client'
+version = '0.1.0'
+archivesBaseName = 'TachibanaClient'
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+dependencies {
+    // Runtime hooks only: no Forge dependency. Minecraft/LaunchWrapper are supplied by
+    // the 1.12.2 client installation; Mixin is supplied by the client bootstrap.
+    compileOnly 'net.minecraft:launchwrapper:1.12'
+    compileOnly('org.spongepowered:mixin:0.8.5') {
+        transitive = false
+    }
+}
+
+jar {
+    manifest {
+        attributes(
+            'TweakClass': 'com.tachibana.client.TachibanaTweaker',
+            'Tachibana-Version': project.version,
+            'Tachibana-Minecraft-Version': '1.12.2'
+        )
+    }
+}
+
+processResources {
+    filesMatching('tachibana.mixins.json') {
+        expand version: project.version
+    }
+}
