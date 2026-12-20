@@ -15,9 +15,12 @@ repositories {
 }
 
 dependencies {
-    // Runtime hooks only: no Forge dependency. Minecraft/LaunchWrapper are supplied by
-    // the 1.12.2 client installation; Mixin is supplied by the client bootstrap.
+    // Vanilla 1.12.2 LaunchWrapper API; no Forge dependency.
     compileOnly 'net.minecraft:launchwrapper:1.12'
+
+    // Mixin annotation processing loads Gson while compiling.
+    compileOnly 'com.google.code.gson:gson:2.8.9'
+
     compileOnly('org.spongepowered:mixin:0.8.5') {
         transitive = false
     }
