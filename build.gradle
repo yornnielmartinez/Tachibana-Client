@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.tachibana.client'
-version = '0.1.0'
+version = '0.2.0'
 archivesBaseName = 'TachibanaClient'
 
 sourceCompatibility = JavaVersion.VERSION_1_8
@@ -15,16 +15,17 @@ repositories {
 }
 
 dependencies {
-    // Vanilla 1.12.2 LaunchWrapper API; no Forge dependency.
+    // Minecraft provides LaunchWrapper at runtime.
     compileOnly 'net.minecraft:launchwrapper:1.12'
 
-    // Mixin's annotation processor needs Gson and Guava on the compile classpath.
+    // Bundle Mixin and its runtime dependencies into the client JAR.
+    implementation('org.spongepowered:mixin:0.8.5') {
+        transitive = true
+    }
+
+    // Annotation processor dependencies used by Mixin 0.8.5.
     compileOnly 'com.google.code.gson:gson:2.8.9'
     compileOnly 'com.google.guava:guava:21.0'
-
-    compileOnly('org.spongepowered:mixin:0.8.5') {
-        transitive = false
-    }
 }
 
 jar {
@@ -35,6 +36,11 @@ jar {
             'Tachibana-Minecraft-Version': '1.12.2'
         )
     }
+    // Make the produced client JAR self-contained for Mixin runtime classes.
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 processResources {
