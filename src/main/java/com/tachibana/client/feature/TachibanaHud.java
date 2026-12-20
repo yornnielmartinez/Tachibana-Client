@@ -79,17 +79,17 @@ public final class TachibanaHud {
     private static int cps(Deque<Long> clicks) { return clicks.size(); }
 
     private static void pollMenu() {
-        boolean down = keyDown(54); // Right Shift
+        boolean down = keyDown(66); // F8 opens/closes the module panel
         if (down && !lastMenuKey) menuOpen = !menuOpen;
         lastMenuKey = down;
         if (!menuOpen) return;
         long now = System.currentTimeMillis();
         if (now - lastToggle < 180L) return;
-        if (keyDown(59)) { hudEnabled = !hudEnabled; lastToggle = now; }       // F1
-        else if (keyDown(60)) { keysEnabled = !keysEnabled; lastToggle = now; } // F2
-        else if (keyDown(61)) { armorEnabled = !armorEnabled; lastToggle = now; } // F3
-        else if (keyDown(62)) { coordsEnabled = !coordsEnabled; lastToggle = now; } // F4
-        else if (keyDown(63)) { crosshairEnabled = !crosshairEnabled; lastToggle = now; } // F5
+        if (keyDown(64)) { hudEnabled = !hudEnabled; lastToggle = now; }       // F6
+        else if (keyDown(65)) { keysEnabled = !keysEnabled; lastToggle = now; } // F7
+        else if (keyDown(67)) { armorEnabled = !armorEnabled; lastToggle = now; } // F9
+        else if (keyDown(68)) { coordsEnabled = !coordsEnabled; lastToggle = now; } // F10
+        else if (keyDown(87)) { crosshairEnabled = !crosshairEnabled; lastToggle = now; } // F11
     }
 
     private static void drawKeys(Object font) {
@@ -127,6 +127,10 @@ public final class TachibanaHud {
         draw(font, "§fF3 §7Armor: " + on(armorEnabled) + "   §fF4 §7Coords: " + on(coordsEnabled), 5, 129, 0xFFFFFF);
         draw(font, "§fF5 §7Crosshair: " + on(crosshairEnabled) + "   §fC §7Zoom (mantener)", 5, 141, 0xFFFFFF);
         draw(font, "§7Crosshair size " + crosshairSize + " / gap " + crosshairGap, 5, 153, 0xFFFFFF);
+    }
+
+    private static String keyLabel(String label, int code) {
+        return (keyDown(code) ? "§a[" + label + "]" : "§7[" + label + "]");
     }
 
     private static String on(boolean value) { return value ? "§aON" : "§cOFF"; }
