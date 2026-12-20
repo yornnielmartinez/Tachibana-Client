@@ -18,8 +18,9 @@ dependencies {
     // Vanilla 1.12.2 LaunchWrapper API; no Forge dependency.
     compileOnly 'net.minecraft:launchwrapper:1.12'
 
-    // Mixin annotation processing loads Gson while compiling.
+    // Mixin's annotation processor needs Gson and Guava on the compile classpath.
     compileOnly 'com.google.code.gson:gson:2.8.9'
+    compileOnly 'com.google.guava:guava:21.0'
 
     compileOnly('org.spongepowered:mixin:0.8.5') {
         transitive = false
