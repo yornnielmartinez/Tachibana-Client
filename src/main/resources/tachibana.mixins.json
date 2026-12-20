@@ -4,8 +4,10 @@
   "package": "com.tachibana.client.mixin",
   "compatibilityLevel": "JAVA_8",
   "refmap": "mixins.tachibana.refmap.json",
-  "mixins": [],
-  "client": [],
+  "client": [
+    "GuiIngameMixin",
+    "EntityRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
